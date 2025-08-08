@@ -1,0 +1,24 @@
+=== Log file created at outgoing_cron.log ===
+[08 Aug 2025, 14:19] === Starting Summary Processing Job at 08 Aug 2025 14:19 ===
+[08 Aug 2025, 14:19] script started at 08 Aug 2025 14:19
+[08 Aug 2025, 14:19] Scanning directory: summaries for JSON files.
+[08 Aug 2025, 14:19] File name: test_document_001.json
+[08 Aug 2025, 14:19] documentID: test_document_001
+[08 Aug 2025, 14:19] saveAPI: https://httpbin.org/post
+[08 Aug 2025, 14:19] dataSearchField: documentId
+[08 Aug 2025, 14:19] dataField: summary
+[08 Aug 2025, 14:19] saving url: https://httpbin.org/post?documentId=test_document_001&summary=%5CWD%20workable%20aa%20orev%20res%20Employee%20Handbook%20From%20a%20code%20of%20conduct%20to%20benefits%20and%20perks%20to%20employment%20details%2C%20this%20employee%20handbook%20template%20hhas%20everything%20you%20need%20to%20start%20your%20own%20company%20polices.%20What%20an%20employee%20handbook%3F%20%E2%80%98An%20employee%20handbook%20is%20a%20document%20that%20communicates%20your%20company%27s%20mission%2C%20policies%20and%20...%20your%20own%20company%E2%80%99s%20tone%20and%20voice.%20Download%20the%20employee%20handbook%20paf%20and%20start%20bullding%20yours%21%20Improve%20your%20hiring%20with%20Workable%20-%20got%20startod%20witha%20product%20tour%20ra%2015-day%20free%20tial
+[08 Aug 2025, 14:19] Processing file: test_document_001.json
+[08 Aug 2025, 14:19] saving call return '405. METHOD NOT ALLOWED'
+[08 Aug 2025, 14:19] ✗ API returned status 405 for test_document_001.json
+[08 Aug 2025, 14:19] File name: test_doc_001.json
+[08 Aug 2025, 14:19] documentID: test_doc_001
+[08 Aug 2025, 14:19] saveAPI: https://httpbin.org/get
+[08 Aug 2025, 14:19] dataSearchField: documentId
+[08 Aug 2025, 14:19] dataField: summaryContent
+[08 Aug 2025, 14:19] saving url: https://httpbin.org/get?documentId=test_doc_001&summaryContent=This%20is%20a%20test%20document%20for%20PDF%20summarization.%20It%20contains%20some%20sample%20text%20that%20we%20will%20use%20to%20test%20the%20AP%20The%20PDF%20Summarization%20API%20...%20text%20to%20make%20the%20document%20longer%20and%20more%20representative%20of%20a%20typical%20PDF%20document%20tha
+[08 Aug 2025, 14:19] Processing file: test_doc_001.json
+[08 Aug 2025, 14:19] saving call return '200. OK'
+[08 Aug 2025, 14:19] ✓ Successfully processed test_doc_001.json
+[08 Aug 2025, 14:19]   Moved to: summaries/archivedData/test_doc_001.json
+[08 Aug 2025, 14:19] === Job Completed at 08 Aug 2025 14:19 ===

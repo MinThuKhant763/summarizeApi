@@ -1,0 +1,1 @@
+This is a test document for PDF summarization. It contains some sample text that we will use to test the API functionality.

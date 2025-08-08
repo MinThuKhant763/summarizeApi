@@ -1,0 +1,83 @@
+[08 Aug 2025, 14:05] script started
+[08 Aug 2025, 14:05] script started at 08 Aug 2025, 14:05
+[08 Aug 2025, 14:05] documentID: test_document_001
+[08 Aug 2025, 14:05] saveAPI: https://httpbin.org/post
+[08 Aug 2025, 14:05] dataSearchField: documentId
+[08 Aug 2025, 14:05] dataField: summary
+[08 Aug 2025, 14:05] File 'test.pdf' uploaded successfully.
+[08 Aug 2025, 14:05] Processing PDF with 6 pages.
+[08 Aug 2025, 14:05] Page 1: Extracted text directly.
+[08 Aug 2025, 14:05] Page 2: Extracted text directly.
+[08 Aug 2025, 14:05] Page 3: Extracted text directly.
+[08 Aug 2025, 14:05] Page 4: Extracted text directly.
+[08 Aug 2025, 14:05] Page 5: Extracted text directly.
+[08 Aug 2025, 14:05] Page 6: Extracted text directly.
+[08 Aug 2025, 14:05] OCR: False
+[08 Aug 2025, 14:05] data extracted: 1223 words
+[08 Aug 2025, 14:05] ollama starts
+[08 Aug 2025, 14:05] ollama returns with summary: 81 words
+[08 Aug 2025, 14:05] writing to test_document_001.json
+[08 Aug 2025, 14:05] done writing test_document_001.json
+[08 Aug 2025, 14:06] script started
+[08 Aug 2025, 14:06] script started at 08 Aug 2025, 14:06
+[08 Aug 2025, 14:06] documentID: test_document_001
+[08 Aug 2025, 14:06] saveAPI: https://httpbin.org/post
+[08 Aug 2025, 14:06] dataSearchField: documentId
+[08 Aug 2025, 14:06] dataField: summary
+[08 Aug 2025, 14:06] File 'testOCR.pdf' uploaded successfully.
+[08 Aug 2025, 14:06] Processing PDF with 6 pages.
+[08 Aug 2025, 14:06] Page 1: No text found, attempting OCR.
+[08 Aug 2025, 14:06] Page 1: Extracted text via OCR.
+[08 Aug 2025, 14:06] Page 2: No text found, attempting OCR.
+[08 Aug 2025, 14:06] Page 2: Extracted text via OCR.
+[08 Aug 2025, 14:06] Page 3: No text found, attempting OCR.
+[08 Aug 2025, 14:06] Page 3: Extracted text via OCR.
+[08 Aug 2025, 14:06] Page 4: No text found, attempting OCR.
+[08 Aug 2025, 14:06] Page 4: Extracted text via OCR.
+[08 Aug 2025, 14:06] Page 5: No text found, attempting OCR.
+[08 Aug 2025, 14:06] Page 5: Extracted text via OCR.
+[08 Aug 2025, 14:06] Page 6: No text found, attempting OCR.
+[08 Aug 2025, 14:06] Page 6: Extracted text via OCR.
+[08 Aug 2025, 14:06] OCR: True
+[08 Aug 2025, 14:06] data extracted: 2147 words
+[08 Aug 2025, 14:06] ollama starts
+[08 Aug 2025, 14:06] ollama returns with summary: 81 words
+[08 Aug 2025, 14:06] writing to test_document_001.json
+[08 Aug 2025, 14:06] done writing test_document_001.json
+[08 Aug 2025, 14:18] script started
+[08 Aug 2025, 14:18] script started at 08 Aug 2025, 14:18
+[08 Aug 2025, 14:18] File 'test_document.pdf' uploaded successfully.
+[08 Aug 2025, 14:18] Processing PDF with 1 pages.
+[08 Aug 2025, 14:18] Page 1: Extracted text directly.
+[08 Aug 2025, 14:18] data extracted: 91 words
+[08 Aug 2025, 14:18] summary returns with summary: 41 words
+[08 Aug 2025, 14:18] writing to test_doc_001.json
+[08 Aug 2025, 14:18] done writing test_doc_001.json
+[08 Aug 2025, 15:13] script started
+[08 Aug 2025, 15:13] script started at 08 Aug 2025, 15:13
+[08 Aug 2025, 15:13] File 'test_document.pdf' already exists, will overwrite
+[08 Aug 2025, 15:13] File 'test_document.pdf' uploaded successfully.
+[08 Aug 2025, 15:13] Processing PDF with 1 pages.
+[08 Aug 2025, 15:13] Page 1: Extracted text directly.
+[08 Aug 2025, 15:13] data extracted: 91 words
+[08 Aug 2025, 15:13] Sending content to Ollama for summarization...
+[08 Aug 2025, 15:15] Error connecting to Ollama API: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=120)
+[08 Aug 2025, 15:15] summary returns with summary: 11 words
+[08 Aug 2025, 15:15] Cleaned up temporary file: uploads/test_document.pdf
+[08 Aug 2025, 15:15] writing to test_doc_001.json
+[08 Aug 2025, 15:15] done writing test_doc_001.json
+[08 Aug 2025, 15:16] script started
+[08 Aug 2025, 15:16] script started at 08 Aug 2025, 15:16
+[08 Aug 2025, 15:16] File 'test_document.pdf' uploaded successfully.
+[08 Aug 2025, 15:16] Processing PDF with 1 pages.
+[08 Aug 2025, 15:16] Page 1: Extracted text directly.
+[08 Aug 2025, 15:16] data extracted: 91 words
+[08 Aug 2025, 15:16] Sending content to Ollama for summarization...
+[08 Aug 2025, 15:16] script started
+[08 Aug 2025, 15:16] script started at 08 Aug 2025, 15:16
+[08 Aug 2025, 15:16] File 'test_document.pdf' already exists, will overwrite
+[08 Aug 2025, 15:16] File 'test_document.pdf' uploaded successfully.
+[08 Aug 2025, 15:16] Processing PDF with 1 pages.
+[08 Aug 2025, 15:16] Page 1: Extracted text directly.
+[08 Aug 2025, 15:16] data extracted: 91 words
+[08 Aug 2025, 15:16] Sending content to Ollama for summarization...
