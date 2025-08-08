@@ -3,5 +3,5 @@
     "DataSearchField": "documentId",
     "DataField": "summaryContent",
     "apiFunction": "https://httpbin.org/get",
-    "summary": "This is a test document for PDF summarization. It contains some sample text that we will use to test the AP The PDF Summarization API ... text to make the document longer and more representative of a typical PDF document tha"
+    "summary": "Error generating AI summary: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=120)"
 }

@@ -81,3 +81,77 @@
 [08 Aug 2025, 15:16] Page 1: Extracted text directly.
 [08 Aug 2025, 15:16] data extracted: 91 words
 [08 Aug 2025, 15:16] Sending content to Ollama for summarization...
+
+=== Logging session started at 08 Aug 2025, 15:21 ===
+[08 Aug 2025, 15:23] script started
+[08 Aug 2025, 15:23] script started at 08 Aug 2025, 15:23
+[08 Aug 2025, 15:23] File 'test.pdf' already exists, will overwrite
+[08 Aug 2025, 15:23] File 'test.pdf' uploaded successfully.
+[08 Aug 2025, 15:23] Processing PDF with 6 pages.
+[08 Aug 2025, 15:23] Page 1: Extracted text directly.
+[08 Aug 2025, 15:23] Page 2: Extracted text directly.
+[08 Aug 2025, 15:23] Page 3: Extracted text directly.
+[08 Aug 2025, 15:23] Page 4: Extracted text directly.
+[08 Aug 2025, 15:23] Page 5: Extracted text directly.
+[08 Aug 2025, 15:23] Page 6: Extracted text directly.
+[08 Aug 2025, 15:23] data extracted: 1223 words
+[08 Aug 2025, 15:23] Sending content to Ollama for summarization...
+[08 Aug 2025, 15:24] script started
+[08 Aug 2025, 15:24] script started at 08 Aug 2025, 15:24
+[08 Aug 2025, 15:24] File 'test.pdf' already exists, will overwrite
+[08 Aug 2025, 15:24] File 'test.pdf' uploaded successfully.
+[08 Aug 2025, 15:24] Processing PDF with 6 pages.
+[08 Aug 2025, 15:24] Page 1: Extracted text directly.
+[08 Aug 2025, 15:24] Page 2: Extracted text directly.
+[08 Aug 2025, 15:24] Page 3: Extracted text directly.
+[08 Aug 2025, 15:24] Page 4: Extracted text directly.
+[08 Aug 2025, 15:24] Page 5: Extracted text directly.
+[08 Aug 2025, 15:24] Page 6: Extracted text directly.
+[08 Aug 2025, 15:24] data extracted: 1223 words
+[08 Aug 2025, 15:24] Sending content to Ollama for summarization...
+[08 Aug 2025, 15:25] Error connecting to Ollama API: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=120)
+[08 Aug 2025, 15:25] summary returns with summary: 11 words
+[08 Aug 2025, 15:25] Cleaned up temporary file: uploads/test.pdf
+[08 Aug 2025, 15:25] writing to test_document_001.json
+[08 Aug 2025, 15:25] done writing test_document_001.json
+[08 Aug 2025, 15:26] Error connecting to Ollama API: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[08 Aug 2025, 15:26] summary returns with summary: 12 words
+[08 Aug 2025, 15:26] writing to test_document_001.json
+[08 Aug 2025, 15:26] done writing test_document_001.json
+[08 Aug 2025, 15:33] script started
+[08 Aug 2025, 15:33] script started at 08 Aug 2025, 15:33
+[08 Aug 2025, 15:33] File 'test_document.pdf' already exists, will overwrite
+[08 Aug 2025, 15:33] File 'test_document.pdf' uploaded successfully.
+[08 Aug 2025, 15:33] Processing PDF with 1 pages.
+[08 Aug 2025, 15:33] Page 1: Extracted text directly.
+[08 Aug 2025, 15:33] data extracted: 91 words
+[08 Aug 2025, 15:33] Sending content to Ollama for summarization...
+[08 Aug 2025, 15:34] Successfully received summary from Ollama.
+[08 Aug 2025, 15:34] summary returns with summary: 22 words
+[08 Aug 2025, 15:34] Cleaned up temporary file: uploads/test_document.pdf
+[08 Aug 2025, 15:34] writing to test_document_001.json
+[08 Aug 2025, 15:34] done writing test_document_001.json
+[08 Aug 2025, 15:35] script started
+[08 Aug 2025, 15:35] script started at 08 Aug 2025, 15:35
+[08 Aug 2025, 15:35] File 'testOCR.pdf' already exists, will overwrite
+[08 Aug 2025, 15:35] File 'testOCR.pdf' uploaded successfully.
+[08 Aug 2025, 15:35] Processing PDF with 6 pages.
+[08 Aug 2025, 15:35] Page 1: No text found, attempting OCR.
+[08 Aug 2025, 15:35] Page 1: Extracted text via OCR.
+[08 Aug 2025, 15:35] Page 2: No text found, attempting OCR.
+[08 Aug 2025, 15:35] Page 2: Extracted text via OCR.
+[08 Aug 2025, 15:35] Page 3: No text found, attempting OCR.
+[08 Aug 2025, 15:35] Page 3: Extracted text via OCR.
+[08 Aug 2025, 15:35] Page 4: No text found, attempting OCR.
+[08 Aug 2025, 15:35] Page 4: Extracted text via OCR.
+[08 Aug 2025, 15:35] Page 5: No text found, attempting OCR.
+[08 Aug 2025, 15:35] Page 5: Extracted text via OCR.
+[08 Aug 2025, 15:35] Page 6: No text found, attempting OCR.
+[08 Aug 2025, 15:35] Page 6: Extracted text via OCR.
+[08 Aug 2025, 15:35] data extracted: 2147 words
+[08 Aug 2025, 15:35] Sending content to Ollama for summarization...
+[08 Aug 2025, 15:37] Successfully received summary from Ollama.
+[08 Aug 2025, 15:37] summary returns with summary: 188 words
+[08 Aug 2025, 15:37] Cleaned up temporary file: uploads/testOCR.pdf
+[08 Aug 2025, 15:37] writing to test_large_document_001.json
+[08 Aug 2025, 15:37] done writing test_large_document_001.json

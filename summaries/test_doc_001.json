@@ -1,7 +1,0 @@
-{
-    "documentID": "test_doc_001",
-    "DataSearchField": "documentId",
-    "DataField": "summaryContent",
-    "apiFunction": "https://httpbin.org/get",
-    "summary": "Error generating AI summary: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=120)"
-}

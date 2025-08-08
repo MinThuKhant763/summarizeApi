@@ -22,3 +22,26 @@
 [08 Aug 2025, 14:19] ✓ Successfully processed test_doc_001.json
 [08 Aug 2025, 14:19]   Moved to: summaries/archivedData/test_doc_001.json
 [08 Aug 2025, 14:19] === Job Completed at 08 Aug 2025 14:19 ===
+[08 Aug 2025, 15:21] script started at 08 Aug 2025 15:21
+[08 Aug 2025, 15:21] Scanning directory: summaries for JSON files.
+[08 Aug 2025, 15:21] File name: test_document_001.json
+[08 Aug 2025, 15:21] documentID: test_document_001
+[08 Aug 2025, 15:21] saveAPI: https://httpbin.org/post
+[08 Aug 2025, 15:21] dataSearchField: documentId
+[08 Aug 2025, 15:21] dataField: summary
+[08 Aug 2025, 15:21] saving url: https://httpbin.org/post?documentId=test_document_001&summary=%5CWD%20workable%20aa%20orev%20res%20Employee%20Handbook%20From%20a%20code%20of%20conduct%20to%20benefits%20and%20perks%20to%20employment%20details%2C%20this%20employee%20handbook%20template%20hhas%20everything%20you%20need%20to%20start%20your%20own%20company%20polices.%20What%20an%20employee%20handbook%3F%20%E2%80%98An%20employee%20handbook%20is%20a%20document%20that%20communicates%20your%20company%27s%20mission%2C%20policies%20and%20...%20your%20own%20company%E2%80%99s%20tone%20and%20voice.%20Download%20the%20employee%20handbook%20paf%20and%20start%20bullding%20yours%21%20Improve%20your%20hiring%20with%20Workable%20-%20got%20startod%20witha%20product%20tour%20ra%2015-day%20free%20tial
+[08 Aug 2025, 15:21] Processing file: test_document_001.json
+[08 Aug 2025, 15:21] saving call return '405. METHOD NOT ALLOWED'
+[08 Aug 2025, 15:21] ✗ API returned status 405 for test_document_001.json
+[08 Aug 2025, 15:21] File name: test_doc_001.json
+[08 Aug 2025, 15:21] documentID: test_doc_001
+[08 Aug 2025, 15:21] saveAPI: https://httpbin.org/get
+[08 Aug 2025, 15:21] dataSearchField: documentId
+[08 Aug 2025, 15:21] dataField: summaryContent
+[08 Aug 2025, 15:21] saving url: https://httpbin.org/get?documentId=test_doc_001&summaryContent=Error%20generating%20AI%20summary%3A%20HTTPConnectionPool%28host%3D%27localhost%27%2C%20port%3D11434%29%3A%20Read%20timed%20out.%20%28read%20timeout%3D120%29
+[08 Aug 2025, 15:21] Processing file: test_doc_001.json
+[08 Aug 2025, 15:21] saving call return '200. OK'
+[08 Aug 2025, 15:21] ✓ Successfully processed test_doc_001.json
+[08 Aug 2025, 15:21]   Moved to: summaries/archivedData/test_doc_001.json
+
+=== Logging session started at 08 Aug 2025, 15:21 ===

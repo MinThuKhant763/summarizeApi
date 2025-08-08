@@ -1,0 +1,7 @@
+{
+    "documentID": "test_large_document_001",
+    "DataSearchField": "documentId",
+    "DataField": "summary",
+    "apiFunction": "https://httpbin.org/post",
+    "summary": "The text is an introduction to creating an employee handbook for a company. It provides a template and guidance on what to include in each section, such as:\n\n1. Employment Basics: Definitions of employment contract types, equal opportunity employment, recruitment and selection process, and attendance policies.\n2. Workplace Policies: Confidentiality and data protection, harassment and violence prevention, workplace safety and health, and conflict of interest resolution.\n3. Code of Conduct: Dress code, cyber security and digital devices, conflict of interest, employee relationships and fraternization, and solicitation and distribution.\n4. Compensation and Development: Compensation status and payroll, performance management, and employee training and development.\n5. Benefits and Perks: Employee health, workers' compensation, work from home, employee expenses, company car, parking, and company-issued equipment.\n6. Working Hours, PTO, and Vacation: Paid time off (PTO), holidays, sick leave, bereavement leave, jury duty and voting, and parental leave.\n7. Employee Resignation and Termination: Progressive discipline, resignation process, termination process, severance pay, and references.\n\nThe text also emphasizes the importance of acknowledging that the handbook is not a legal document and should be reviewed by an attorney to ensure compliance with relevant laws."
+}

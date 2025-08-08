@@ -162,12 +162,22 @@ def summarize_text_with_llama3(text_content):
         summary = response.json().get('response', '').strip()
         log_incoming("Successfully received summary from Ollama.")
         return summary
+    except requests.exceptions.Timeout as e:
+        log_incoming(f"Timeout connecting to Ollama API: {e}")
+        log_incoming("Falling back to simple summarization due to Ollama timeout.")
+        return summarize_text(text_content)
+    except requests.exceptions.ConnectionError as e:
+        log_incoming(f"Connection error with Ollama API: {e}")
+        log_incoming("Falling back to simple summarization due to Ollama connection error.")
+        return summarize_text(text_content)
     except requests.exceptions.RequestException as e:
         log_incoming(f"Error connecting to Ollama API: {e}")
-        return f"Error generating AI summary: {e}"
+        log_incoming("Falling back to simple summarization due to Ollama request error.")
+        return summarize_text(text_content)
     except Exception as e:
         log_incoming(f"An unexpected error occurred during summarization: {e}")
-        return f"Unexpected error during summarization: {e}"
+        log_incoming("Falling back to simple summarization due to unexpected error.")
+        return summarize_text(text_content)
 
 def save_summary_to_file(documentID, output_data):
     """Save summary data to JSON file"""

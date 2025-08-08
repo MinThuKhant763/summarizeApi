@@ -3,5 +3,5 @@
     "DataSearchField": "documentId",
     "DataField": "summary",
     "apiFunction": "https://httpbin.org/post",
-    "summary": "\\WD workable aa orev res Employee Handbook From a code of conduct to benefits and perks to employment details, this employee handbook template hhas everything you need to start your own company polices. What an employee handbook? \u2018An employee handbook is a document that communicates your company's mission, policies and ... your own company\u2019s tone and voice. Download the employee handbook paf and start bullding yours! Improve your hiring with Workable - got startod witha product tour ra 15-day free tial"
+    "summary": "The PDF Summarization API extracts text from PDF documents, analyzes content, identifies key points, and generates a concise summary in JSON format."
 }
