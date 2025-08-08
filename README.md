@@ -5,7 +5,8 @@ A Flask-based API for extracting text from PDF documents and generating concise 
 ## Features
 
 - PDF text extraction using PyMuPDF
-- Simple text summarization
+- AI-powered text summarization with Ollama (Llama3) (optional)
+- Fallback to simple text summarization when AI is unavailable
 - RESTful API endpoints
 - File upload and processing
 - JSON output generation
@@ -18,6 +19,7 @@ A Flask-based API for extracting text from PDF documents and generating concise 
 
 - Python 3.7+
 - pip (Python package installer)
+- Ollama (for AI-powered summarization, optional but recommended)
 
 ## Installation
 
@@ -43,6 +45,34 @@ A Flask-based API for extracting text from PDF documents and generating concise 
    cp .env.example .env
    # Edit .env file with your configuration
    ```
+
+## AI Summarization with Ollama
+
+The API uses Ollama with the Llama3 model for AI-powered text summarization. When Ollama is not available or times out, the API automatically falls back to a simple summarization method.
+
+### Prerequisites for AI Summarization
+
+1. Install Ollama from [https://ollama.com/](https://ollama.com/)
+2. Pull the Llama3 model:
+   ```bash
+   ollama pull llama3
+   ```
+3. Start the Ollama service:
+   ```bash
+   ollama serve
+   ```
+
+### Fallback Mechanism
+
+When Ollama is unavailable, the API automatically uses a simple summarization method:
+- For documents with more than 50 words: First 25 words + last 15 words
+- For smaller documents: Full text is returned
+
+This ensures that the API always returns a summary, even when the AI component is temporarily unavailable.
+
+### Timeout Handling
+
+Large documents may take longer to process with Ollama. The API has a 120-second timeout for Ollama requests. For very large documents, consider increasing the client-side timeout to 150-180 seconds.
 
 ## Configuration
 
@@ -75,10 +105,10 @@ Process a PDF file and generate a summary.
 
 **Form Data:**
 - `file`: PDF file to process (required)
-- `documentID`: Document identifier (optional, auto-generated if not provided)
-- `apiFunction`: API endpoint for saving the summary (optional)
-- `dataSearchField`: Field name for document ID in the save API (optional)
-- `dataField`: Field name for summary content in the save API (optional)
+- `documentID`: Document identifier (required)
+- `apiFunction`: API endpoint for saving the summary (required)
+- `dataSearchField`: Field name for document ID in the save API (required)
+- `dataField`: Field name for summary content in the save API (required)
 
 **Response:**
 ```json
@@ -89,6 +119,8 @@ Process a PDF file and generate a summary.
   "summary_content": "This is a summary of the PDF content..."
 }
 ```
+
+**Note:** The `summary_content` field will contain either the AI-generated summary (if Ollama is available) or the fallback simple summary (if Ollama is unavailable or times out).
 
 #### GET /health
 
@@ -193,19 +225,32 @@ The application includes comprehensive error handling:
 - API call errors
 - File system errors
 - Validation errors
+- Ollama connection errors with fallback to simple summarization
 
 ## Testing
 
 To test the API, you can use curl:
 
 ```bash
-# Upload a PDF file and generate summary
+# Upload a PDF file and generate summary (with increased timeout for large files)
 curl -X POST \
   -H "X-API-Key: your-api-key" \
   -F "file=@path/to/your/document.pdf" \
   -F "documentID=doc123" \
+  -F "apiFunction=https://httpbin.org/post" \
+  -F "dataSearchField=documentId" \
+  -F "dataField=summary" \
+  --max-time 180 \
   http://localhost:5001/summarize
 ```
+
+### Timeout Handling
+
+For large PDF files (especially those requiring OCR), increase the client timeout:
+- Small documents: 30-60 seconds
+- Large documents: 150-180 seconds
+
+The API has a 120-second timeout for Ollama requests. If Ollama times out, the fallback mechanism will provide a simple summary.
 
 ## License
 
