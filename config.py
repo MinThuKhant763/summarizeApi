@@ -4,6 +4,7 @@ Configuration file for PDF Summarization API
 """
 
 import os
+import tempfile
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -16,12 +17,13 @@ class Config:
     FLASK_ENV = os.getenv('FLASK_ENV', 'development')
     
     # File upload settings
-    UPLOAD_FOLDER = 'uploads'
-    OUTPUT_FOLDER = 'summaries'
-    MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB
+    _RUNTIME_ROOT = tempfile.gettempdir() if os.getenv('VERCEL') else '.'
+    UPLOAD_FOLDER = os.getenv('UPLOAD_FOLDER', os.path.join(_RUNTIME_ROOT, 'uploads'))
+    OUTPUT_FOLDER = os.getenv('OUTPUT_FOLDER', os.path.join(_RUNTIME_ROOT, 'summaries'))
+    MAX_CONTENT_LENGTH = int(os.getenv('MAX_CONTENT_LENGTH', 16 * 1024 * 1024))  # 16MB
     
     # Logging settings
-    LOG_FOLDER = 'logs'
+    LOG_FOLDER = os.getenv('LOG_FOLDER', os.path.join(_RUNTIME_ROOT, 'logs'))
     
     # Processing settings
     SUMMARY_WORD_LIMIT = 50
