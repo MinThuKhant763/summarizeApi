@@ -1,0 +1,13 @@
+.env
+.env.*
+venv/
+__pycache__/
+*.pyc
+logs/
+uploads/
+summaries/
+test_uploads/
+test_summaries/
+test_logs/
+*.pdf
+*.log

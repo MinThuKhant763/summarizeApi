@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Summarization Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PDF Summarization API</p>
+        <h1>Upload a PDF and get a concise summary.</h1>
+        <p class="lede">Use the web UI for manual uploads, or keep using the existing JSON API for integrations.</p>
+      </div>
+      <div class="status-card" id="health-card">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong id="health-title">Checking API status…</strong>
+          <p id="health-copy">Verifying folders and write permissions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <form id="summary-form" class="panel" enctype="multipart/form-data">
+        <h2>Summarize document</h2>
+        <label>
+          API key
+          <input type="password" name="apiKey" autocomplete="current-password" placeholder="Enter your X-API-Key" required>
+        </label>
+        <label>
+          PDF file
+          <input type="file" name="file" accept="application/pdf,.pdf" required>
+        </label>
+        <div class="two-column">
+          <label>
+            Document ID
+            <input type="text" name="documentID" placeholder="doc_123" required>
+          </label>
+          <label>
+            Save API URL
+            <input type="url" name="apiFunction" placeholder="https://example.com/save" required>
+          </label>
+        </div>
+        <div class="two-column">
+          <label>
+            Search field
+            <input type="text" name="dataSearchField" placeholder="documentId" required>
+          </label>
+          <label>
+            Summary field
+            <input type="text" name="dataField" placeholder="summary" required>
+          </label>
+        </div>
+        <button type="submit" id="submit-button">Generate summary</button>
+        <p class="hint">Files are processed locally and removed from the upload folder after summarization.</p>
+      </form>
+
+      <aside class="panel result-panel">
+        <h2>Result</h2>
+        <div id="result" class="empty-state">Your summary will appear here after processing.</div>
+      </aside>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

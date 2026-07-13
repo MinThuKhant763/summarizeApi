@@ -8,6 +8,7 @@ A Flask-based API for extracting text from PDF documents and generating concise 
 - AI-powered text summarization with Ollama (Llama3) (optional)
 - Fallback to simple text summarization when AI is unavailable
 - RESTful API endpoints
+- Browser-based web UI for manual PDF uploads
 - File upload and processing
 - JSON output generation
 - Rate limiting for security
@@ -74,6 +75,34 @@ This ensures that the API always returns a summary, even when the AI component i
 
 Large documents may take longer to process with Ollama. The API has a 120-second timeout for Ollama requests. For very large documents, consider increasing the client-side timeout to 150-180 seconds.
 
+
+## Deploying to Vercel
+
+This repository includes `vercel.json` so Vercel can run the Flask app with the Python serverless runtime. It also includes `.vercelignore` to keep local logs, generated summaries, uploads, and test PDFs out of deployments.
+
+1. Install and log in to the Vercel CLI:
+   ```bash
+   npm i -g vercel
+   vercel login
+   ```
+2. Configure required environment variables in the Vercel dashboard or CLI:
+   ```bash
+   vercel env add SECRET_KEY
+   vercel env add API_KEY
+   vercel env add FLASK_ENV
+   ```
+   Use `production` for `FLASK_ENV` in production deployments.
+3. Deploy from the repository root:
+   ```bash
+   vercel --prod
+   ```
+
+### Vercel runtime notes
+
+- Vercel serverless functions only provide durable write access during a request under `/tmp`. When `VERCEL` is present, uploads, summaries, and logs default to `/tmp/uploads`, `/tmp/summaries`, and `/tmp/logs`. Use durable storage if you need generated JSON files after the request completes.
+- The hosted Vercel function cannot reach a local Ollama daemon at `localhost`. Set `OLLAMA_API_URL`, `OLLAMA_MODEL`, and `OLLAMA_TIMEOUT` to a reachable service if you want AI summaries in production; otherwise the app falls back to simple summarization.
+- OCR requires the Tesseract system binary. Vercel installs Python packages from `requirements.txt`, but does not include the Tesseract binary by default, so scanned-image PDFs may need a custom OCR service.
+
 ## Configuration
 
 Create a `.env` file with the following variables:
@@ -92,9 +121,13 @@ FLASK_ENV=production
 python3 app.py
 ```
 
-The server will start on `http://localhost:5001`.
+The server will start on `http://localhost:5001`. Open that URL in your browser to use the web UI, or call the API directly.
 
 ### API Endpoints
+
+#### GET /
+
+Open the browser-based upload interface. The form accepts your API key, PDF, document ID, callback URL, and field names, then displays the generated summary after processing.
 
 #### POST /summarize
 
@@ -177,6 +210,8 @@ python3 setup_logging.py
 ```
 summary-api/
 ├── app.py              # Main Flask application
+├── templates/          # Browser UI templates
+├── static/             # Browser UI JavaScript and CSS
 ├── process_summaries.py # Summary processing script
 ├── simple_cron_job.py   # Simplified processing script
 ├── setup_logging.py     # Logging setup script

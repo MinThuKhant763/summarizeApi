@@ -1,7 +1,7 @@
 import os
 import requests
 import fitz  # PyMuPDF
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 import json
 from datetime import datetime
 from werkzeug.utils import secure_filename
@@ -13,6 +13,8 @@ from config import get_config
 from PIL import Image
 import pytesseract
 import io
+from urllib.parse import urlparse
+from uuid import uuid4
 
 # Load environment variables
 load_dotenv()
@@ -30,8 +32,9 @@ os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 os.makedirs(config.LOG_FOLDER, exist_ok=True)
 
 # Ollama configuration
-OLLAMA_API_URL = 'http://localhost:11434/api/generate'
-OLLAMA_MODEL = 'llama3'
+OLLAMA_API_URL = os.getenv('OLLAMA_API_URL', 'http://localhost:11434/api/generate')
+OLLAMA_MODEL = os.getenv('OLLAMA_MODEL', 'llama3')
+OLLAMA_TIMEOUT = int(os.getenv('OLLAMA_TIMEOUT', '120'))
 
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
@@ -157,7 +160,7 @@ def summarize_text_with_llama3(text_content):
             "prompt": f"Please provide a concise summary of the following text:\n\n---\n\n{text_content}\n\n---\n\nSummary:",
             "stream": False
         }
-        response = requests.post(OLLAMA_API_URL, json=payload, timeout=120)
+        response = requests.post(OLLAMA_API_URL, json=payload, timeout=OLLAMA_TIMEOUT)
         response.raise_for_status()
         summary = response.json().get('response', '').strip()
         log_incoming("Successfully received summary from Ollama.")
@@ -189,6 +192,15 @@ def save_summary_to_file(documentID, output_data):
     log_incoming(f"done writing {documentID}.json")
     return output_path
 
+def allowed_pdf_file(filename):
+    """Return True when the uploaded filename has a PDF extension."""
+    return bool(filename and filename.lower().endswith('.pdf'))
+
+def is_valid_url(url):
+    """Validate callback URLs before saving them for outbound processing."""
+    parsed = urlparse(url)
+    return parsed.scheme in {'http', 'https'} and bool(parsed.netloc)
+
 @app.route('/summarize', methods=['POST'])
 @limiter.limit("10 per minute")
 def summarize_pdf_endpoint():
@@ -213,16 +225,13 @@ def summarize_pdf_endpoint():
             log_incoming("No file selected")
             return jsonify({"error": "No file selected"}), 400
 
-        if file and file.filename.lower().endswith('.pdf'):
+        if file and allowed_pdf_file(file.filename):
             filename = secure_filename(file.filename)
-            pdf_path = os.path.join(UPLOAD_FOLDER, filename)
-            
-            # Check if file already exists and handle accordingly
-            if os.path.exists(pdf_path):
-                log_incoming(f"File '{filename}' already exists, will overwrite")
+            unique_filename = f"{uuid4().hex}_{filename}"
+            pdf_path = os.path.join(UPLOAD_FOLDER, unique_filename)
             
             file.save(pdf_path)
-            log_incoming(f"File '{filename}' uploaded successfully.")
+            log_incoming(f"File '{filename}' uploaded successfully as '{unique_filename}'.")
 
             extracted_content = extract_text_from_pdf(pdf_path)
             if not extracted_content:
@@ -252,6 +261,10 @@ def summarize_pdf_endpoint():
             if not documentID or not apiFunction or not dataSearchField or not dataField:
                 log_incoming("Missing required form parameters")
                 return jsonify({"error": "Missing required form parameters: documentID, apiFunction, dataSearchField, and dataField are all required"}), 400
+
+            if not is_valid_url(apiFunction):
+                log_incoming("Invalid apiFunction URL")
+                return jsonify({"error": "apiFunction must be a valid http or https URL"}), 400
 
             # Create output data
             output_data = {
@@ -374,19 +387,8 @@ def health_check():
 
 @app.route('/')
 def home():
-    # Don't expose API key in production
-    api_key_info = f"<p>API Key: {API_KEY}</p>" if config.FLASK_ENV == 'development' else "<p>API Key: [REDACTED IN PRODUCTION]</p>"
-    
-    return f"""
-    <h1>PDF Summarization API</h1>
-    {api_key_info}
-    <p>Endpoints:</p>
-    <ul>
-        <li>POST /summarize - Process PDF files</li>
-        <li>GET /health - Health check</li>
-    </ul>
-    <p>Use http://localhost:5000 (not https)</p>
-    """
+    """Render the browser-based upload interface."""
+    return render_template('index.html')
 
 if __name__ == '__main__':
     print(f"=== PDF Summarization API ===")
